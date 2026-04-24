@@ -1,0 +1,26 @@
+.card-stats {
+	min-height: 620px;
+}
+
+.bike-media-slot {
+	width: 100%;
+	height: 300px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.bike-image-spacer {
+	width: 100%;
+	height: 300px;
+}
+
+@media (max-width: 576px) {
+	.card-stats {
+		min-height: 560px;
+	}
+
+	.bike-image-spacer {
+		height: 300px;
+	}
+}

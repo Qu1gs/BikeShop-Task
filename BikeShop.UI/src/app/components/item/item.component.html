@@ -1,0 +1,27 @@
+<div class="card card-stats">
+    <div class="card-body pt-0">
+        <div class="row">
+        <div class="col-12 p-0 text-center bike-media-slot" style="cursor:pointer" (click)="viewDetails()">
+            <img *ngIf="bike.imgUrl" [src]="bike.imgUrl" [alt]="bike.manufacturer + ' ' + bike.model"/>
+            <div *ngIf="!bike.imgUrl" class="bike-image-spacer" aria-hidden="true"></div>
+        </div>
+        <div class="col-12 my-3">
+            <div class="numbers">
+            <h4 class="mb-2 text-truncate" style="cursor:pointer" (click)="viewDetails()">{{bike.manufacturer}} - {{bike.model}}</h4>
+            <p class="mb-0"><b>Manufacturer:</b> {{bike.manufacturer}}</p>
+            <p class="mb-0"><b>Model:</b> {{bike.model}}</p>
+            <p class="mb-0"><b>Category:</b> {{bike.category}}</p>
+            <p class="mb-0"><b>Colour:</b> {{bike.colour}}</p>
+            <p class="mb-0"><b>Weight:</b> {{bike.weight}}</p>
+            <p class="mb-0"><b>Price:</b> {{bike.price}}</p>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <button *ngIf="!bike.inFavourites" type="button" class="btn btn-orange" (click)="addBikeToFavourites(bike.ref)">
+            Add to favourites
+        </button>
+        <p *ngIf="bike.inFavourites" class="d-flex align-items-center gap-1"><span class="star">&#9733;</span> In favourites</p>
+    </div>
+</div>

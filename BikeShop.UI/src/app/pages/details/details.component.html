@@ -1,0 +1,56 @@
+<div class="container mt-3 mt-md-5">
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>
+  </div>
+
+  <div *ngIf="notFound && !loading" class="text-center py-5">
+    <h4>Bike not found</h4>
+    <button class="btn btn-secondary mt-3" (click)="goBack()">Back to catalogue</button>
+  </div>
+
+  <ng-container *ngIf="bike && !loading">
+    <div class="jumbotron mb-3 d-flex align-items-center justify-content-between">
+      <h3>{{ bike.manufacturer }} {{ bike.model }}</h3>
+      <button class="btn btn-secondary" (click)="goBack()">&#8592; Back</button>
+    </div>
+
+    <div class="card details-block">
+      <div class="row g-0 details-content">
+        <div class="col-md-5 details-media">
+          <div class="details-media-inner">
+            <img
+              *ngIf="bike.imgUrl"
+              [src]="bike.imgUrl"
+              [alt]="bike.manufacturer + ' ' + bike.model"
+              class="img-fluid details-image"
+            />
+          </div>
+        </div>
+        <div class="col-md-7 details-info-column">
+          <div class="card-body details-grid-body">
+            <table class="table table-borderless mb-0 details-grid">
+              <tbody>
+                <tr><th scope="row">Manufacturer</th><td>{{ bike.manufacturer }}</td></tr>
+                <tr><th scope="row">Model</th><td>{{ bike.model }}</td></tr>
+                <tr><th scope="row">Category</th><td>{{ bike.category }}</td></tr>
+                <tr><th scope="row">Colour</th><td>{{ bike.colour }}</td></tr>
+                <tr><th scope="row">Weight</th><td>{{ bike.weight }}</td></tr>
+                <tr><th scope="row">Price</th><td>{{ bike.price }}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer details-footer">
+        <button *ngIf="!bike.inFavourites" type="button" class="btn btn-orange" (click)="addToFavourites()">
+          Add to favourites
+        </button>
+        <p *ngIf="bike.inFavourites" class="d-flex align-items-center gap-1 mb-0">
+          <span class="star">&#9733;</span> In favourites
+        </p>
+      </div>
+    </div>
+  </ng-container>
+
+</div>
