@@ -49,3 +49,5 @@ Following DDD and SOLID principles as best I could. I could see possible improve
 - I would expand on the logging and add more robust error handling, utilising cloud technologies to monitor the application in greater detail and ensure that exceptions aren't provided directly back to the user.
 
 - Although UserIds are used for determining which favourite bikes are for which user. There is no other authentication/authorization, this wouldn't yet be ready for production without this added. A default UserId is also added if none is provided, this should reject the request but for this case I have left it as is.
+
+- The API endpoints are hardcoded, these would need to be kept in environment files for production.
